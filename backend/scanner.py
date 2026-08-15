@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from backend.analyzers import source_rep, text_features
+from backend.analyzers import llm_claims, source_rep, text_features
 from backend.findings import AnalyzerResult, Finding
 from backend.ml import model as ml_model
 
@@ -21,6 +21,7 @@ DEFAULT_ANALYZERS: list[Analyzer] = [
     text_features.analyze,
     source_rep.analyze,
     ml_model.analyze,
+    llm_claims.analyze,   # opsiyonel: ANTHROPIC_API_KEY yoksa nazikçe atlanır
 ]
 
 SUPHELI_AT = 25

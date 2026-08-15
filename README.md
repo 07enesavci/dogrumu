@@ -19,7 +19,8 @@ katmanlı dedektörlerle inceler. Arayüz Türkçedir.
 - [x] **Faz 3 — ML sınıflandırıcı:** kelime TF-IDF + üslup özellikleri,
       şablon-tabanlı Türkçe dataset ile eğitilmiş (görülmemiş cümlelerde 7/7).
 - [x] **Faz 4 — REST API + Streamlit:** `POST /analyze` ve web arayüzü.
-- [ ] Faz 5 — LLM iddia analizi (opsiyonel).
+- [x] **Faz 5 — LLM iddia analizi (opsiyonel):** Claude ile iddia
+      değerlendirmesi; `ANTHROPIC_API_KEY` yoksa nazikçe atlanır.
 
 ## Kullanım
 
@@ -60,6 +61,8 @@ Mevcut dedektörler:
 - **ml** — kelime TF-IDF + üslup özellikleri üzerinde sınıflandırıcı. Şablon-
   tabanlı Türkçe dataset ile eğitilir; destekleyici sinyaldir (tek başına
   karar vermez).
+- **llm_claims** (opsiyonel) — Claude ile metindeki iddiaların şüpheliliğini
+  değerlendirir. `ANTHROPIC_API_KEY` ayarlıysa devreye girer; yoksa atlanır.
 
 ### ML modelini eğit
 
