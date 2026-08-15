@@ -1,5 +1,7 @@
 # 📰 DoğruMu
 
+![tests](https://github.com/07enesavci/dogrumu/actions/workflows/tests.yml/badge.svg)
+
 **Bir haber metni (veya URL) yapıştır, güvenilirlik sinyallerini gör** — 0–100
 risk puanı ve arkasındaki somut gerekçelerle (GÜVENİLİR / ŞÜPHELİ / GÜVENİLMEZ).
 

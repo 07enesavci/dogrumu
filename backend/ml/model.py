@@ -13,6 +13,9 @@ from backend.findings import AnalyzerResult, Finding
 NAME = "ml"
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "data" / "model.pkl"
 THRESHOLD = 0.5
+# Bir haber değerlendirmesi anlamlı olsun diye asgari metin. Çok kısa metinde
+# (birkaç kelimelik konuşma) model güvenilmez tahmin yapıyor — o yüzden atla.
+MIN_WORDS = 6
 # ML burada güvenilir bir sinyal: gerçek haberde ~%0, dezenformasyonda ~%90+
 # olasılık veriyor. Bu yüzden yüksek-güvenli tek ML bulgusu 'şüpheli' eşiğine
 # (25) ulaşabilmeli — 35 tavanıyla %72+ olasılık şüpheli, düşük olasılık zararsız.
@@ -40,6 +43,10 @@ def load_model(model_path: Path | str = DEFAULT_MODEL_PATH):
 def analyze(text: str, url: str | None = None, model=None,
             model_path: Path | str = DEFAULT_MODEL_PATH) -> AnalyzerResult:
     if not text or not text.strip():
+        return AnalyzerResult(name=NAME, available=False)
+
+    # Çok kısa metinde ML güvenilmez -> atla (yanlış pozitifi önler)
+    if len(text.split()) < MIN_WORDS:
         return AnalyzerResult(name=NAME, available=False)
 
     if model is None:
