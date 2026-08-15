@@ -13,10 +13,15 @@ from dataclasses import dataclass, field
 
 from backend.analyzers import source_rep, text_features
 from backend.findings import AnalyzerResult, Finding
+from backend.ml import model as ml_model
 
 Analyzer = Callable[..., AnalyzerResult]
 
-DEFAULT_ANALYZERS: list[Analyzer] = [text_features.analyze, source_rep.analyze]
+DEFAULT_ANALYZERS: list[Analyzer] = [
+    text_features.analyze,
+    source_rep.analyze,
+    ml_model.analyze,
+]
 
 SUPHELI_AT = 25
 GUVENILMEZ_AT = 60

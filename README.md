@@ -16,7 +16,8 @@ katmanlı dedektörlerle inceler. Arayüz Türkçedir.
       kaynak, aşırı büyük harf/noktalama), skor motoru, CLI.
 - [x] **Faz 2 — Kaynak itibarı:** domain yaşı, HTTPS, güvenilir/güvenilmez
       kaynak listesi, şüpheli TLD (URL verildiğinde).
-- [ ] Faz 3 — ML sınıflandırıcı (Türkçe haber dataseti).
+- [x] **Faz 3 — ML sınıflandırıcı:** kelime TF-IDF + üslup özellikleri,
+      şablon-tabanlı Türkçe dataset ile eğitilmiş (görülmemiş cümlelerde 7/7).
 - [ ] Faz 4 — REST API + Streamlit arayüzü.
 - [ ] Faz 5 — LLM iddia analizi (opsiyonel).
 
@@ -39,6 +40,21 @@ Mevcut dedektörler:
   kaynak ("bir uzmana göre"), aşırı BÜYÜK HARF, aşırı !!! ???
 - **source_rep** (URL verilince) — yayıncı itibarı: bilinen güvenilir/güvenilmez
   kaynak listesi, domain yaşı (yeni = riskli), HTTPS, şüpheli TLD.
+- **ml** — kelime TF-IDF + üslup özellikleri üzerinde sınıflandırıcı. Şablon-
+  tabanlı Türkçe dataset ile eğitilir; destekleyici sinyaldir (tek başına
+  karar vermez).
+
+### ML modelini eğit
+
+```bash
+python -m backend.ml.build_dataset --per-class 5000
+python -m backend.ml.train
+```
+
+`build_dataset` tekrarlanabilir bir **başlangıç** veri seti üretir (sansasyon
+vs nötr üslup şablonları). Not: gerçek etiketli bir Türkçe sahte/gerçek haber
+korpusu (Kaggle/HuggingFace) takıldığında model belirgin güçlenir. Veri ve
+model dosyaları repoya dahil edilmez.
 
 ## Testler
 
