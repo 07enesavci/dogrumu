@@ -18,7 +18,7 @@ katmanlı dedektörlerle inceler. Arayüz Türkçedir.
       kaynak listesi, şüpheli TLD (URL verildiğinde).
 - [x] **Faz 3 — ML sınıflandırıcı:** kelime TF-IDF + üslup özellikleri,
       şablon-tabanlı Türkçe dataset ile eğitilmiş (görülmemiş cümlelerde 7/7).
-- [ ] Faz 4 — REST API + Streamlit arayüzü.
+- [x] **Faz 4 — REST API + Streamlit:** `POST /analyze` ve web arayüzü.
 - [ ] Faz 5 — LLM iddia analizi (opsiyonel).
 
 ## Kullanım
@@ -29,6 +29,23 @@ python -m backend.cli --url https://ornek-haber.com/yazi
 ```
 
 Çıkış kodu güvenilir için `0`, şüpheli/güvenilmez için `1`.
+
+### REST API
+
+```bash
+uvicorn backend.api:app        # http://127.0.0.1:8000  (dokümanlar /docs)
+curl -X POST http://127.0.0.1:8000/analyze \
+     -H "Content-Type: application/json" \
+     -d '{"text": "haber metni", "url": "https://..."}'
+```
+
+### Web arayüzü (Streamlit)
+
+```bash
+streamlit run app.py
+```
+
+Metin/URL yapıştır → renkli skor + gerekçeler.
 
 ## Nasıl çalışır
 
