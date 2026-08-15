@@ -27,6 +27,12 @@ def test_anonymous_source_flagged():
     )
 
 
+def test_ascii_written_turkish_still_flagged():
+    # kullanıcı Türkçe karaktersiz yazsa da yakalanmalı
+    assert "share_bait" in codes("Silinmeden once hemen paylasin, herkes bilmeli!")
+    assert "anonymous_source" in codes("bir uzmana gore bu urun kanseri tedavi ediyor")
+
+
 def test_neutral_text_has_no_findings():
     text = ("Merkez Bankası bugün faiz kararını açıkladı. Politika faizi yüzde "
             "45 seviyesinde sabit tutuldu. Karar piyasa beklentileriyle uyumluydu.")

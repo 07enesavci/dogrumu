@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from backend.findings import AnalyzerResult, Finding
+from backend.textnorm import normalize
 
 NAME = "text_features"
 
@@ -34,9 +35,15 @@ ANONYMOUS = [
 
 _WORD = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşü]+")
 
+# Kalıpları bir kez ASCII-normalize et; eşleşmeyi normalize metinde yap, böylece
+# hem "hemen paylaş" hem "hemen paylas" yakalanır.
+_CLICKBAIT_N = [normalize(p) for p in CLICKBAIT]
+_SHARE_BAIT_N = [normalize(p) for p in SHARE_BAIT]
+_ANONYMOUS_N = [normalize(p) for p in ANONYMOUS]
 
-def _contains_any(low: str, phrases: list[str]) -> bool:
-    return any(p in low for p in phrases)
+
+def _contains_any(norm_text: str, norm_phrases: list[str]) -> bool:
+    return any(p in norm_text for p in norm_phrases)
 
 
 def analyze(text: str, url: str | None = None) -> AnalyzerResult:
@@ -44,19 +51,19 @@ def analyze(text: str, url: str | None = None) -> AnalyzerResult:
         return AnalyzerResult(name=NAME, available=False)
 
     result = AnalyzerResult(name=NAME)
-    low = text.lower()
+    norm = normalize(text)
 
-    if _contains_any(low, CLICKBAIT):
+    if _contains_any(norm, _CLICKBAIT_N):
         result.findings.append(
             Finding("clickbait", "Tıklama-tuzağı / sansasyonel dil kullanılıyor", 20)
         )
 
-    if _contains_any(low, SHARE_BAIT):
+    if _contains_any(norm, _SHARE_BAIT_N):
         result.findings.append(
             Finding("share_bait", "Aciliyet ve 'hemen paylaş' baskısı içeriyor", 20)
         )
 
-    if _contains_any(low, ANONYMOUS):
+    if _contains_any(norm, _ANONYMOUS_N):
         result.findings.append(
             Finding("anonymous_source", "İsimsiz / doğrulanamaz kaynağa dayanıyor", 15)
         )
