@@ -26,11 +26,14 @@ SHARE_BAIT = [
     "paylaşmadan geçme", "duyurun", "sessiz kalmayın", "hemen izleyin",
 ]
 
-# İsimsiz / doğrulanamaz kaynak ifadeleri.
+# İsimsiz / doğrulanamaz / kaçamak kaynak ifadeleri.
+# NOT: "bilim insanları", "uzmanlar", "araştırmalar gösteriyor" gibi ifadeler
+# gerçek bilim/haber metinlerinde de sık geçtiği için ÇIKARILDI — yalnızca
+# somut kaynağı gizleyen kaçamak kalıpları tutuyoruz (yanlış pozitifi önler).
 ANONYMOUS = [
-    "bir uzmana göre", "uzmanlar diyor", "bilim insanları", "bir kaynağa göre",
-    "iddialara göre", "söylentilere göre", "bir yetkili", "duyumlara göre",
-    "herkesin bildiği gibi", "araştırmalar gösteriyor",
+    "bir uzmana göre", "bir kaynağa göre", "iddialara göre", "söylentilere göre",
+    "duyumlara göre", "herkesin bildiği gibi", "adı açıklanmayan", "kulislerde",
+    "bir yetkiliye göre", "sızan bilgilere göre",
 ]
 
 _WORD = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşü]+")

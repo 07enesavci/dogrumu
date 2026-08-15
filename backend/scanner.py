@@ -24,7 +24,7 @@ DEFAULT_ANALYZERS: list[Analyzer] = [
     llm_claims.analyze,   # opsiyonel: ANTHROPIC_API_KEY yoksa nazikçe atlanır
 ]
 
-SUPHELI_AT = 25
+SUPHELI_AT = 22
 GUVENILMEZ_AT = 60
 
 

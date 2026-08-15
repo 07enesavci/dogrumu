@@ -13,7 +13,10 @@ from backend.findings import AnalyzerResult, Finding
 NAME = "ml"
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "data" / "model.pkl"
 THRESHOLD = 0.5
-MAX_POINTS = 25
+# ML burada güvenilir bir sinyal: gerçek haberde ~%0, dezenformasyonda ~%90+
+# olasılık veriyor. Bu yüzden yüksek-güvenli tek ML bulgusu 'şüpheli' eşiğine
+# (25) ulaşabilmeli — 35 tavanıyla %72+ olasılık şüpheli, düşük olasılık zararsız.
+MAX_POINTS = 35
 
 _CACHE: dict[str, object] = {}
 

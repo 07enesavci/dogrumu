@@ -27,6 +27,16 @@ def test_anonymous_source_flagged():
     )
 
 
+def test_legit_scientist_mention_not_flagged():
+    # meşru bilim haberi 'bilim insanları' geçebilir — tek başına bayrak değil
+    assert "anonymous_source" not in codes(
+        "Bilim insanları yeni gen tedavisinin klinik denemelerinde umut verici sonuç aldı"
+    )
+    assert "anonymous_source" not in codes(
+        "Araştırmalar gösteriyor ki egzersiz kalp sağlığını iyileştiriyor"
+    )
+
+
 def test_ascii_written_turkish_still_flagged():
     # kullanıcı Türkçe karaktersiz yazsa da yakalanmalı
     assert "share_bait" in codes("Silinmeden once hemen paylasin, herkes bilmeli!")
