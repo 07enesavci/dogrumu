@@ -12,6 +12,23 @@ from backend.scanner import scan
 
 st.set_page_config(page_title="DoğruMu", page_icon="📰", layout="centered")
 
+
+@st.cache_resource
+def _ensure_model():
+    """Model dosyası yoksa (örn. taze deploy) şablon veriyle bir kez eğit.
+    Şablon dataset ağ gerektirmez, birkaç saniyede biter. Bir kez cache'lenir."""
+    from pathlib import Path
+    from backend.ml.model import DEFAULT_MODEL_PATH
+    if not Path(DEFAULT_MODEL_PATH).exists():
+        from backend.ml.build_dataset import build
+        from backend.ml.train import main as train_main
+        build(per_class=5000)
+        train_main()
+    return True
+
+
+_ensure_model()
+
 _RENK = {"güvenilir": "#16a34a", "şüpheli": "#d97706", "güvenilmez": "#dc2626"}
 _ETIKET = {"güvenilir": "GÜVENİLİR", "şüpheli": "ŞÜPHELİ", "güvenilmez": "GÜVENİLMEZ"}
 

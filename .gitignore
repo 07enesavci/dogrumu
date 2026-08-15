@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .env
 data/*.pkl
+!data/model.pkl
 data/*.csv
 venv/
 .venv/

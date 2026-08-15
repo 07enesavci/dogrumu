@@ -76,6 +76,21 @@ vs nötr üslup şablonları). Not: gerçek etiketli bir Türkçe sahte/gerçek 
 korpusu (Kaggle/HuggingFace) takıldığında model belirgin güçlenir. Veri ve
 model dosyaları repoya dahil edilmez.
 
+## Web arayüzü (Streamlit)
+
+```bash
+streamlit run app.py
+```
+
+### Streamlit Community Cloud'a yayınlama (ücretsiz, herkese açık)
+
+1. Bu repoyu GitHub'a (public) push et.
+2. [share.streamlit.app](https://share.streamlit.app) → **New app** → repoyu seç →
+   ana dosya `app.py` → Deploy.
+3. `https://<uygulama-adı>.streamlit.app` adresinde herkese açık olarak yayına
+   girer. Model repoda (`data/model.pkl`) hazır gelir; yoksa uygulama ilk
+   açılışta şablon veriyle kendini eğitir.
+
 ## Testler
 
 ```bash
