@@ -1,6 +1,8 @@
 # 📰 DoğruMu
 
 ![tests](https://github.com/07enesavci/dogrumu/actions/workflows/tests.yml/badge.svg)
+![License](https://img.shields.io/github/license/07enesavci/dogrumu)
+![Release](https://img.shields.io/github/v/release/07enesavci/dogrumu?sort=semver)
 
 **Bir haber metni (veya URL) yapıştır, güvenilirlik sinyallerini gör** — 0–100
 risk puanı ve arkasındaki somut gerekçelerle (GÜVENİLİR / ŞÜPHELİ / GÜVENİLMEZ).
